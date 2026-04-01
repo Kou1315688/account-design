@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アカウント設計書 v1.0</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #FFFFFF;
+    color: #1F2937;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 32px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    border-bottom: 2px solid #E5E7EB;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header .label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #9CA3AF;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #111827;
+    line-height: 1.4;
+  }
+  .header .sub {
+    font-size: 11px;
+    color: #6B7280;
+    margin-top: 6px;
+  }
+
+  /* Section */
+  .section {
+    background: #F9FAFB;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+    padding: 16px;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+
+  /* Soul Box */
+  .soul-box {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .soul-box .label {
+    font-size: 9px;
+    color: #1D4ED8;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .soul-box .text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.6;
+  }
+  .soul-box .note {
+    font-size: 10px;
+    color: #6B7280;
+    margin-top: 6px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  th {
+    background: #E5E7EB;
+    color: #374151;
+    font-weight: 700;
+    padding: 6px 10px;
+    text-align: left;
+    font-size: 10px;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #E5E7EB;
+    color: #374151;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.key { color: #111827; font-weight: 700; width: 30%; }
+
+  /* Pillar */
+  .pillar {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 3px solid #2563EB;
+    border: 1px solid #E5E7EB;
+    border-left: 3px solid #2563EB;
+  }
+  .pillar:nth-child(2) { border-left-color: #DC2626; }
+  .pillar:nth-child(3) { border-left-color: #059669; }
+  .pillar .ptitle {
+    font-size: 12px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+  .pillar .psub {
+    font-size: 9px;
+    color: #9CA3AF;
+    margin-bottom: 8px;
+  }
+  .pillar .ptheme {
+    font-size: 10px;
+    color: #6B7280;
+    margin-bottom: 4px;
+  }
+  .pillar .pitem {
+    font-size: 10px;
+    color: #374151;
+    padding: 2px 0;
+    padding-left: 12px;
+    position: relative;
+  }
+  .pillar .pitem::before {
+    content: "·";
+    position: absolute;
+    left: 3px;
+    color: #9CA3AF;
+  }
+  .pillar .pmeta {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #E5E7EB;
+  }
+  .pillar .pmeta span {
+    font-size: 9px;
+    color: #6B7280;
+  }
+  .pillar .pmeta strong {
+    color: #374151;
+  }
+  .ratio-note {
+    font-size: 10px;
+    color: #6B7280;
+    text-align: center;
+    padding: 8px;
+    background: #F3F4F6;
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+
+  /* Framework */
+  .q-block {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 1px solid #E5E7EB;
+  }
+  .q-block .q {
+    font-size: 11px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+  .q-block .a {
+    font-size: 10px;
+    color: #6B7280;
+    padding-left: 12px;
+  }
+  .q-note {
+    font-size: 10px;
+    color: #1D4ED8;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 8px;
+    padding: 6px;
+    border: 1px solid #BFDBFE;
+    border-radius: 6px;
+    background: #EFF6FF;
+  }
+
+  /* Platform */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .platform-card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #E5E7EB;
+  }
+  .platform-card .pname {
+    font-size: 12px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+  .platform-card .prow {
+    font-size: 10px;
+    color: #374151;
+    margin-bottom: 4px;
+    padding-left: 10px;
+    position: relative;
+  }
+  .platform-card .prow::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    color: #9CA3AF;
+  }
+  .platform-card .prow .pk {
+    color: #111827;
+    font-weight: 600;
+  }
+
+  /* Default list */
+  .default-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .default-item {
+    background: #FFFFFF;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 10px;
+    color: #374151;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    border: 1px solid #E5E7EB;
+  }
+  .default-item::before {
+    content: "□";
+    color: #9CA3AF;
+    flex-shrink: 0;
+  }
+  .default-note {
+    font-size: 10px;
+    color: #6B7280;
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #F3F4F6;
+    border-radius: 6px;
+  }
+
+  /* Forbidden */
+  .forbidden-item {
+    font-size: 10px;
+    color: #B45309;
+    padding: 5px 10px;
+    margin-bottom: 4px;
+    background: #FEF3C7;
+    border-radius: 4px;
+    border-left: 2px solid #F59E0B;
+  }
+
+  /* Phase */
+  .phase-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    align-items: flex-start;
+  }
+  .phase-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .phase-text {
+    font-size: 10px;
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  /* Mental */
+  .mental-item {
+    font-size: 10px;
+    color: #374151;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .mental-item::before {
+    content: "·";
+    position: absolute;
+    left: 6px;
+    color: #D97706;
+    font-size: 16px;
+    line-height: 1;
+    top: 5px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 16px 0 8px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #9CA3AF;
+  }
+
+  /* Print */
+  @media print {
+    body { background: #FFFFFF; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">ACCOUNT DESIGN DOCUMENT v1.0</div>
+  <h1>中国SNS アカウント設計書</h1>
+  <div class="sub">小紅書 / 抖音 ｜ 2026年4月〜</div>
+</div>
+
+<!-- 01 Soul -->
+<div class="soul-box">
+  <div class="label">01 ｜ アカウントの魂（1文）</div>
+  <div class="text">慶應法学部生が、エリートコースを捨てて上海でゼロから芸能を目指す。<br>その全過程をリアルに記録する。</div>
+  <div class="note">コンテンツに迷ったら必ずこの1文に照らす。「この投稿はこの文を前に進めるか？」がYESなら投稿する。</div>
+</div>
+
+<!-- 02 Character -->
+<div class="section">
+  <div class="section-title" style="color:#2563EB;">02 ｜ キャラクターシート</div>
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td class="key">肩書き</td><td>慶應法学部生（休学中）→ 上海の芸能を目指す人間</td></tr>
+    <tr><td class="key">強み（見せる）</td><td>183cm・動画編集スキル・思考力・行動力</td></tr>
+    <tr><td class="key">弱み（見せる）</td><td>中国語ゼロ・芸能実績ゼロ・周りと違う孤独感</td></tr>
+    <tr><td class="key">目標</td><td>上海のファッションウィークに立つ</td></tr>
+    <tr><td class="key">葛藤</td><td>就活する友達を見て焦る。でも行く</td></tr>
+    <tr><td class="key">禁止ゾーン</td><td>完璧な自分・上から目線・ビジュアルだけで売る</td></tr>
+  </table>
+  <div style="font-size:10px;color:#B91C1C;font-weight:600;margin-top:10px;padding:6px 10px;background:#FEE2E2;border-radius:6px;">
+    ⚠️ 重要：弱みは隠さない。弱みがコンテンツになる。
+  </div>
+</div>
+
+<!-- 03 Pillars -->
+<div class="section">
+  <div class="section-title" style="color:#059669;">03 ｜ コンテンツ3本柱</div>
+
+  <div class="pillar">
+    <div class="ptitle">柱① 道を外れる物語</div>
+    <div class="psub">フォローする理由を作る柱</div>
+    <div class="ptheme">テーマ：エリートコースを捨てた選択とその現実</div>
+    <div class="pitem">「慶應法学部生が就活をやめた日」</div>
+    <div class="pitem">「友達が内定もらった。正直な気持ち」</div>
+    <div class="pitem">「親にまだ言えていない」</div>
+    <div class="pitem">「上海に行くと決めた本当の理由」</div>
+    <div class="pmeta">
+      <span><strong>頻度：</strong>週1本</span>
+      <span><strong>効果：</strong>チャンネルの背骨。他の投稿に意味を持たせる</span>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="ptitle">柱② 中国語チャレンジ</div>
+    <div class="psub">成長を見せて応援させる柱</div>
+    <div class="ptheme">テーマ：ゼロから中国語を習得する過程</div>
+    <div class="pitem">「HSK単語帳1日目。全然読めない」</div>
+    <div class="pitem">「中国語で自己紹介してみた（下手でいい）」</div>
+    <div class="pitem">「1ヶ月で何が変わったか」</div>
+    <div class="pitem">「中国人の先生に発音を直されまくる」</div>
+    <div class="pmeta">
+      <span><strong>頻度：</strong>週2本</span>
+      <span><strong>効果：</strong>失敗がそのままコンテンツになる</span>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="ptitle">柱③ 日本の大学生活</div>
+    <div class="psub">中国人視聴者への窓口になる柱</div>
+    <div class="ptheme">テーマ：慶應・日本の大学文化を見せる</div>
+    <div class="pitem">「慶應の学食ってこんな感じ」</div>
+    <div class="pitem">「日本の大学生の1日（就活期）」</div>
+    <div class="pitem">「三田キャンパスを歩く」</div>
+    <div class="pmeta">
+      <span><strong>頻度：</strong>週1本</span>
+      <span><strong>効果：</strong>「学霸」の文脈確立。中国で最も入りやすい入口</span>
+    </div>
+  </div>
+
+  <div class="ratio-note">投稿比率の目安：柱② 40% ／ 柱① 35% ／ 柱③ 25%</div>
+</div>
+
+<!-- 04 Framework -->
+<div class="section">
+  <div class="section-title" style="color:#D97706;">04 ｜ 投稿判断フレームワーク</div>
+  <div style="font-size:10px;color:#6B7280;margin-bottom:10px;">コンテンツに迷ったら3つの質問だけ答える</div>
+
+
+  <div class="q-block">
+    <div class="q">Q1「これは物語を前に進めるか？」</div>
+    <div class="a">→ 新しい出来事・感情・変化があるか</div>
+  </div>
+  <div class="q-block">
+    <div class="q">Q2「葛藤・成長・結果 のどれかが入っているか？」</div>
+    <div class="a">→ 3つのうち1つもなければボツ</div>
+  </div>
+  <div class="q-block">
+    <div class="q">Q3「中国の視聴者が代理体験できるか？」</div>
+    <div class="a">→「自分には無理だけど見ていたい」と思えるか</div>
+  </div>
+  <div class="q-note">3問全部YESでなくていい。2問YESで投稿する。</div>
+</div>
+
+<!-- 05 Platform -->
+<div class="section">
+  <div class="section-title" style="color:#7C3AED;">05 ｜ プラットフォーム別ルール</div>
+  <div class="platform-grid">
+    <div class="platform-card">
+      <div class="pname">📕 小紅書</div>
+      <div class="prow"><span class="pk">形式：</span>縦型写真 or 60秒以内動画</div>
+      <div class="prow"><span class="pk">トーン：</span>少し丁寧・日記感覚</div>
+      <div class="prow"><span class="pk">テロップ：</span>中国語必須（日本語+中国語の二段が理想）</div>
+      <div class="prow"><span class="pk">強い内容：</span>日常・学習記録・コーデ・日本文化</div>
+      <div class="prow"><span class="pk">プロフィール：</span>「慶応大学法学部｜中国語挑戦中｜上海準備中」</div>
+    </div>
+    <div class="platform-card">
+      <div class="pname">🎵 抖音</div>
+      <div class="prow"><span class="pk">形式：</span>縦型動画 15〜60秒</div>
+      <div class="prow"><span class="pk">トーン：</span>テンポ速め・感情を前に出す</div>
+      <div class="prow"><span class="pk">冒頭3秒：</span>必ず動き or テロップで引き込む</div>
+      <div class="prow"><span class="pk">強い内容：</span>葛藤の告白・ドキュメンタリー風・文化比較</div>
+      <div class="prow"><span class="pk">編集：</span>同素材でもカット数増・テンポ速く</div>
+    </div>
+  </div>
+  <div style="font-size:10px;color:#6B7280;margin-top:10px;padding:8px;background:#F3F4F6;border-radius:6px;">
+    ブランド統一：冒頭3秒のアングル・BGM・テロップの書体・色・位置を全投稿で固定する
+  </div>
+</div>
+
+<!-- 06 Default -->
+<div class="section">
+  <div class="section-title" style="color:#059669;">06 ｜ 迷った時のデフォルト投稿リスト</div>
+  <div style="font-size:10px;color:#6B7280;margin-bottom:10px;">「今日何を撮ればいいかわからない」時に使う予備リスト</div>
+
+  <div class="default-grid">
+    <div class="default-item">今日の中国語学習の記録（単語帳でいい）</div>
+    <div class="default-item">「今日思ったこと」を30秒話す</div>
+    <div class="default-item">慶應のどこかの風景 + 一言</div>
+    <div class="default-item">HSKテキストの今のページを撮る</div>
+    <div class="default-item">「上海まであと○日」カウントダウン</div>
+    <div class="default-item">今週一番難しかった中国語の単語</div>
+    <div class="default-item">友達の就活話を聞いた時の正直な感情</div>
+    <div class="default-item">今日の勉強風景を1枚撮影</div>
+  </div>
+  <div class="default-note">「ネタがない」ではなく「撮っていない」だけの場合がほとんど。</div>
+</div>
+
+<!-- 07 Forbidden -->
+<div class="section">
+  <div class="section-title" style="color:#DC2626;">07 ｜ 絶対にやらないこと</div>
+  <div class="forbidden-item">✗ 「日本はすごい」系の上から目線</div>
+  <div class="forbidden-item">✗ 完璧に準備してから投稿する（下手でも出す）</div>
+  <div class="forbidden-item">✗ 数字が悪い投稿をすぐ消す（記録として残す）</div>
+  <div class="forbidden-item">✗ ビジュアルだけで勝負しようとする</div>
+  <div class="forbidden-item">✗ 「慶應生らしく」見せようとする</div>
+  <div class="forbidden-item">✗ 一本に全部詰め込もうとする</div>
+</div>
+
+<!-- 08 Phase -->
+<div class="section">
+  <div class="section-title" style="color:#9CA3AF;">08 ｜ フェーズごとの重心移動</div>
+  <div class="phase-row">
+    <div class="phase-tag" style="background:#DBEAFE;color:#1D4ED8;">日本（4〜8月）</div>
+    <div class="phase-text">柱③と柱②を中心。物語の「序章」を作る</div>
+  </div>
+  <div class="phase-row">
+    <div class="phase-tag" style="background:#D1FAE5;color:#065F46;">上海1〜3ヶ月目</div>
+    <div class="phase-text">柱①と柱②。「本編開始」の熱量を出す</div>
+  </div>
+  <div class="phase-row">
+    <div class="phase-tag" style="background:#EDE9FE;color:#5B21B6;">上海4〜6ヶ月目</div>
+    <div class="phase-text">モデル・芸能活動を柱①に組み込む</div>
+  </div>
+</div>
+
+<!-- 09 Mental -->
+<div class="section" style="border-color:#FDE68A;">
+  <div class="section-title" style="color:#B45309;">09 ｜ 数字より先に確認すること</div>
+  <div style="font-size:10px;color:#6B7280;margin-bottom:10px;">再生数が伸びない時期は必ず来る。その時に見返す基準。</div>
+  <div class="mental-item">「物語は動いているか？」→ 先月より一つでも新しい展開があれば続ける</div>
+  <div class="mental-item">「葛藤を隠していないか？」→ 完璧に見せようとしている時ほど数字が落ちる</div>
+  <div class="mental-item">「自分が飽きていないか？」→ 撮影者が楽しんでいない動画は必ず伝わる</div>
+</div>
+
+<!-- 10 Profile -->
+<div class="section">
+  <div class="section-title" style="color:#2563EB;">10 ｜ プロフィール文</div>
+
+  <div style="margin-bottom:12px;">
+    <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:6px;">📕 小紅書</div>
+    <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:12px;font-size:11px;color:#111827;line-height:1.8;">
+      慶応大学法学部 → 休学して上海へ 🇯🇵<br>
+      中国語ゼロから芸能を目指す記録 📝<br>
+      <span style="color:#6B7280;">HSK挑戦中 | 東華大学予定 | 毎週更新</span>
+    </div>
+    <div style="font-size:9px;color:#9CA3AF;margin-top:4px;padding-left:4px;">設計意図：1行目で属性、2行目でストーリー、3行目で更新頻度を伝える</div>
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:6px;">🎵 抖音</div>
+    <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:12px;font-size:11px;color:#111827;line-height:1.8;">
+      慶应大法学部生，放弃精英之路去上海追梦 🇯🇵<br>
+      <span style="color:#6B7280;">记录从零开始的真实挣扎</span>
+    </div>
+    <div style="font-size:9px;color:#9CA3AF;margin-top:4px;padding-left:4px;">設計意図：抖音は短く刺さる言葉で。「精英之路を捨てた」という逆張りが最初のフック</div>
+  </div>
+
+  <div style="background:#FEF9C3;border-radius:6px;padding:10px;border-left:3px solid #EAB308;">
+    <div style="font-size:9px;font-weight:700;color:#854D0E;margin-bottom:4px;">プロフィール設計の原則</div>
+    <div style="font-size:10px;color:#713F12;line-height:1.6;">
+      · 「何者か」より「何を目指しているか」を書く<br>
+      · 完成形ではなく「過程中」であることを明示する<br>
+      · フォローする理由（更新頻度・テーマ）を必ず含める<br>
+      · 「日本人」であることは隠さず資産として使う
+    </div>
+  </div>
+</div>
+
+<!-- 11 Caption -->
+<div class="section">
+  <div class="section-title" style="color:#059669;">11 ｜ キャプションの書き方</div>
+
+  <div style="font-size:10px;color:#6B7280;margin-bottom:10px;">中国SNSのキャプションは「読ませる」ではなく「感じさせる」が目的</div>
+
+  <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:12px;margin-bottom:10px;">
+    <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:8px;">基本構造（全柱共通）</div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;gap:8px;align-items:flex-start;">
+        <div style="background:#DBEAFE;color:#1D4ED8;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;flex-shrink:0;">① フック</div>
+        <div style="font-size:10px;color:#374151;">最初の2行。「もっと見る」を押させる一文。疑問・逆説・数字が効く。<br><span style="color:#9CA3AF;">例：「慶応大学生が就活を辞めた理由、正直に話します」</span></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-start;">
+        <div style="background:#D1FAE5;color:#065F46;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;flex-shrink:0;">② 本文</div>
+        <div style="font-size:10px;color:#374151;">3〜5文。感情 → 出来事 → 気づきの順。情報より感情を先に書く。<br><span style="color:#9CA3AF;">例：「正直怖かった。でも〜だと気づいた瞬間、決めた。」</span></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-start;">
+        <div style="background:#EDE9FE;color:#5B21B6;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;flex-shrink:0;">③ CTA</div>
+        <div style="font-size:10px;color:#374151;">最後は必ず質問で終わる。コメントが増える → アルゴリズムが拡散する。<br><span style="color:#9CA3AF;">例：「みんなはやりたいけど怖くてできないことある？」</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:6px;">柱別キャプション例</div>
+
+  <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px;margin-bottom:6px;border-left:3px solid #2563EB;">
+    <div style="font-size:9px;font-weight:700;color:#1D4ED8;margin-bottom:4px;">柱①「道を外れる物語」</div>
+    <div style="font-size:10px;color:#374151;line-height:1.7;">
+      周りが全員就活してる中、一人だけ違う方向を向いてる。<br>
+      正直、毎日少し焦る。でも行くと決めた。<br>
+      誰かに「それは無謀だよ」と言われるのが、なぜか嬉しかった。<br>
+      <span style="color:#9CA3AF;">あなたの周りにも、レールを外れた人いる？その人のこと、どう思う？</span>
+    </div>
+  </div>
+
+  <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px;margin-bottom:6px;border-left:3px solid #DC2626;">
+    <div style="font-size:9px;font-weight:700;color:#DC2626;margin-bottom:4px;">柱②「中国語チャレンジ」</div>
+    <div style="font-size:10px;color:#374151;line-height:1.7;">
+      単語帳を開いて5分で挫けそうになった。<br>
+      でも下手な自分を記録することが、誰かの勇気になるかもしれない。<br>
+      今日は「你好」しか言えなかった。それでいい。<br>
+      <span style="color:#9CA3AF;">中国語学習中の人いたら、今どのレベルか教えて🙋</span>
+    </div>
+  </div>
+
+  <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px;border-left:3px solid #059669;">
+    <div style="font-size:9px;font-weight:700;color:#059669;margin-bottom:4px;">柱③「日本の大学生活」</div>
+    <div style="font-size:10px;color:#374151;line-height:1.7;">
+      慶応大学の学食、意外とこんな感じ。<br>
+      周りは就活の話ばかりしてる。自分だけ中国語の単語帳を読んでる。<br>
+      同じ空間にいるのに、向いてる方向が違う感覚。<br>
+      <span style="color:#9CA3AF;">日本の大学生活って想像と違った？気になること教えて</span>
+    </div>
+  </div>
+
+  <div style="background:#FEF2F2;border-radius:6px;padding:8px;margin-top:8px;border-left:3px solid #FCA5A5;">
+    <div style="font-size:9px;font-weight:700;color:#991B1B;margin-bottom:3px;">キャプションで絶対にやらないこと</div>
+    <div style="font-size:10px;color:#7F1D1D;line-height:1.6;">
+      · 「〜してください」と命令形でフォローを求める<br>
+      · 自分の凄さをアピールする（凄さは映像に語らせる）<br>
+      · 長すぎる（小紅書200字、抖音100字を目安に）<br>
+      · CTAなしで終わる（コメントが来ない＝アルゴリズムに嫌われる）
+    </div>
+  </div>
+</div>
+
+<!-- 12 Hashtag -->
+<div class="section">
+  <div class="section-title" style="color:#7C3AED;">12 ｜ ハッシュタグ戦略</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px;">
+      <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:6px;">📕 小紅書：5〜8個</div>
+      <div style="font-size:10px;color:#374151;line-height:1.7;">
+        大タグ×1（1000万+）<br>
+        中タグ×3（100万〜1000万）<br>
+        小タグ×3（1万〜100万）<br>
+        ニッチタグ×1（自分のシリーズ名）
+      </div>
+      <div style="font-size:9px;color:#9CA3AF;margin-top:6px;">大タグだけにすると埋もれる。小タグだけだと発見されない。混在が鉄則。</div>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:10px;">
+      <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:6px;">🎵 抖音：3〜5個</div>
+      <div style="font-size:10px;color:#374151;line-height:1.7;">
+        大タグ×1<br>
+        中タグ×2<br>
+        小タグ×1〜2<br>
+        <span style="color:#9CA3AF;">（抖音は少ない方が効く）</span>
+      </div>
+      <div style="font-size:9px;color:#9CA3AF;margin-top:6px;">抖音はアルゴリズムが内容を読む。タグより動画の最初3秒の方が重要。</div>
+    </div>
+  </div>
+
+  <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:8px;">常用タグリスト</div>
+
+  <div style="margin-bottom:8px;">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+      <div style="background:#FEE2E2;color:#991B1B;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;">大タグ（露出用）</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;">
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#日本留学</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#学中文</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#日本男生</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#留学生活</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#上海生活</span>
+    </div>
+  </div>
+
+  <div style="margin-bottom:8px;">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+      <div style="background:#FEF9C3;color:#854D0E;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;">中タグ（ターゲット用）</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;">
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#慶応大学</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#HSK备考</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#日本大学生</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#非典型人生</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#日系穿搭</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#去上海</span>
+    </div>
+  </div>
+
+  <div style="margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
+      <div style="background:#D1FAE5;color:#065F46;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;">小タグ（濃いファン用）</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;">
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#学霸日常</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#东华大学</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#日本人挑战中文</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#追梦记录</span>
+      <span style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;padding:3px 8px;font-size:10px;color:#374151;">#休学去冒险</span>
+    </div>
+  </div>
+
+  <div style="background:#EDE9FE;border-radius:8px;padding:10px;border-left:3px solid #7C3AED;">
+    <div style="font-size:9px;font-weight:700;color:#5B21B6;margin-bottom:6px;">柱別 推奨タグ組み合わせ</div>
+    <div style="font-size:10px;color:#374151;line-height:1.8;">
+      <strong>柱①（物語）：</strong>#非典型人生 #追梦记录 #休学去冒险 #日本留学 #慶応大学<br>
+      <strong>柱②（語学）：</strong>#学中文 #HSK备考 #日本人挑战中文 #学霸日常 #留学生活<br>
+      <strong>柱③（日常）：</strong>#日本大学生 #慶応大学 #日系穿搭 #日本男生 #日本留学
+    </div>
+  </div>
+</div>
+
+<!-- 13 Schedule -->
+<div class="section">
+  <div class="section-title" style="color:#DC2626;">13 ｜ 投稿日時の設計</div>
+
+  <div style="font-size:10px;color:#6B7280;margin-bottom:10px;">中国時間（CST）= 日本時間（JST）− 1時間。投稿はJST基準で管理する。</div>
+
+  <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;padding:12px;margin-bottom:10px;">
+    <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:8px;">最適投稿時間（日本時間）</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div>
+        <div style="font-size:9px;font-weight:700;color:#374151;margin-bottom:5px;">📕 小紅書</div>
+        <div style="font-size:10px;color:#374151;line-height:1.8;">
+          朝：<strong style="color:#111827;">8:00〜10:00</strong><br>
+          昼：<strong style="color:#111827;">12:00〜13:00</strong><br>
+          夜：<strong style="color:#111827;">21:00〜23:00</strong> ★最優先<br>
+          <span style="color:#9CA3AF;font-size:9px;">中国の夜22時帯が最もアクティブ</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:9px;font-weight:700;color:#374151;margin-bottom:5px;">🎵 抖音</div>
+        <div style="font-size:10px;color:#374151;line-height:1.8;">
+          朝：<strong style="color:#111827;">7:00〜9:00</strong><br>
+          昼：<strong style="color:#111827;">12:00〜13:00</strong><br>
+          夜：<strong style="color:#111827;">20:00〜23:00</strong> ★最優先<br>
+          <span style="color:#9CA3AF;font-size:9px;">通勤・通学の隙間時間が狙い目</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:10px;font-weight:700;color:#111827;margin-bottom:8px;">週間投稿スケジュール（日本フェーズ）</div>
+
+  <div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;overflow:hidden;margin-bottom:10px;">
+    <table style="font-size:10px;">
+      <tr>
+        <th style="width:20%;">曜日</th>
+        <th style="width:25%;">プラットフォーム</th>
+        <th style="width:20%;">時間（JST）</th>
+        <th>内容</th>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:#111827;">月</td>
+        <td>小紅書</td>
+        <td>21:30</td>
+        <td style="color:#DC2626;">柱②　中国語チャレンジ</td>
+      </tr>
+      <tr style="background:#F9FAFB;">
+        <td style="font-weight:700;color:#111827;">水</td>
+        <td>抖音</td>
+        <td>21:00</td>
+        <td style="color:#2563EB;">柱①　道を外れる物語</td>
+      </tr>
+      <tr>
+        <td style="font-weight:700;color:#111827;">木</td>
+        <td>小紅書</td>
+        <td>22:00</td>
+        <td style="color:#DC2626;">柱②　中国語チャレンジ</td>
+      </tr>
+      <tr style="background:#F9FAFB;">
+        <td style="font-weight:700;color:#111827;">土</td>
+        <td>両方</td>
+        <td>20:00</td>
+        <td style="color:#059669;">柱③　日本の大学生活</td>
+      </tr>
+    </table>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+    <div style="background:#EFF6FF;border-radius:8px;padding:10px;border-left:3px solid #2563EB;">
+      <div style="font-size:9px;font-weight:700;color:#1D4ED8;margin-bottom:4px;">おすすめ曜日</div>
+      <div style="font-size:10px;color:#1E40AF;line-height:1.7;">
+        小紅書：月・木・土<br>
+        抖音：水・土<br>
+        <span style="color:#6B7280;font-size:9px;">※日・祝は競合が多く埋もれやすい</span>
+      </div>
+    </div>
+    <div style="background:#F0FDF4;border-radius:8px;padding:10px;border-left:3px solid #059669;">
+      <div style="font-size:9px;font-weight:700;color:#065F46;margin-bottom:4px;">避けるべき時間帯</div>
+      <div style="font-size:10px;color:#14532D;line-height:1.7;">
+        深夜0時以降<br>
+        平日の午後3〜5時<br>
+        <span style="color:#6B7280;font-size:9px;">※中国のアクティブ時間外</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#F9FAFB;border-radius:8px;padding:10px;border:1px solid #E5E7EB;">
+    <div style="font-size:9px;font-weight:700;color:#374151;margin-bottom:6px;">投稿ルーティンの作り方</div>
+    <div style="font-size:10px;color:#374151;line-height:1.8;">
+      <strong>撮影：</strong>週末にまとめ撮り（2〜3本分）。平日に個別撮影で補完<br>
+      <strong>編集：</strong>撮影の翌日以内に完成させる（鮮度が落ちると自分が飽きる）<br>
+      <strong>予約投稿：</strong>小紅書・抖音共に予約機能あり。週初めに週分を仕込む<br>
+      <strong>コメント返信：</strong>投稿後1時間以内が最重要。アルゴリズムへの好影響が大きい
+    </div>
+  </div>
+</div>
+
+<div class="footer">KEIO LAW × SHANGHAI — ACCOUNT DESIGN v1.0 ｜ 2026</div>
+
+</body>
+</html>
